@@ -1,10 +1,13 @@
 # Recreating the Masters of Interactive Light
 
+> **Restoration note:** This lab's writeup and supporting materials were recovered from [Bowei Huang’s Lab 1 archive](https://github.com/bh654-dev/Interactive-Lab-Hub/tree/315fe334acfa5180628ad4de28942d976c8ad396/Lab%201). The original collaboration credits and writeup are preserved below.
+
+
 _This project is to be done in teams of 2._
 
-**NAME OF BOTH COLLABORATOR(S) HERE**
+**Collaborators: Bowei Huang, Shenye Wang**
 
-**THE MASTERWORK YOU DREW FROM THE HAT:**
+**THE MASTERWORK YOU DREW FROM THE HAT: Philips Hue (Philips, 2012)**
 
 ---
 
@@ -89,21 +92,18 @@ the interaction*:
 
   Sometimes the details of how the interaction worked are lost in history. Try filling it in with your imagination!
 
-**Describe your masterwork here, in your own words. What is the core interaction
-someone would recognize it by?**
+
+**Philips Hue is a smart lighting system that allows people to control the lights in a room through a smartphone app. Users can turn the lights on and off, adjust their brightness, and change their color. The main interaction is simple: the user makes a change on the phone, and the lighting in the physical room responds. This makes the room itself feel like part of the interface instead of the interaction only happening on a screen. One strength of Hue is that it gives users an easy way to change the mood of a space, although it also depends on an app and compatible smart lights. A weakness is that this interaction depends on an app and compatible smart lights, making it more complex than using a traditional light switch.**
 
 ## Part A. Plan
 
 For your masterwork, reconstruct the interaction as a scene:
 
-- **Setting:** Where and when does this interaction happen? (a jungle, a kitchen,
-  a spaceship corridor, a nightclub, a harbor at night)
-- **Players:** Who is involved? Who else is present? Think through everyone in
-  the setting, not just the primary user.
-- **Activity:** What is happening between the players and the light?
-- **Goals:** What is each player trying to do?
+- **Setting:** The interaction takes place at home in the evening. The same room is used for different activities, including studying, relaxing, and having a drink during entertainment time.
+- **Players:** The main player is the user, who controls the Philips Hue lights through a smartphone. Other people, such as friends or roommates, may also be present and experience the changes in the lighting and atmosphere.
+- **Activity:** The user changes the lighting to match different activities. While studying, the user turns on bright white light to make the room easier to see. After studying, the user changes the light to a warmer and dimmer color to relax. Later, while making a drink and enjoying some entertainment, the user changes the light to pink or another colorful light to create a more fun atmosphere.
+- **Goals:** The user's goal is to make the same room more suitable for different activities and moods. Instead of using the same lighting all evening, the user can quickly change the brightness and color of the Philips Hue lights to create the environment they want.
 
-**Describe your setting, players, activity, and goals here.**
 
 Now **sketch a 3 storyboards** of the interaction you are recreating. (The number may depend on the thing you drew, but stretch your thinking!) They
 don't need to be beautiful, but they must capture and communicate not only the behavior of the light, but how it affects
@@ -111,10 +111,14 @@ and the people around it. If you're new to storyboarding, read
 [this explanation](https://www.nngroup.com/articles/storyboards-visualize-ideas/).
 
 **Include pictures of your storyboards here.**
+![Philips Hue Storyboards](storyboards.png)
+
 
 Use the storyboards to decide what interaction to prototype.
 
 **Summarize the feedback you got here.**
+
+We found that the lighting changes were easy to understand, but the transitions between activities could feel more natural. We decided to focus more on how the light changes with the user's activity and mood.
 
 ## Part B. Act out the Interaction
 
@@ -124,10 +128,16 @@ it aloud.
 
 **Are there things that seemed better on paper than when acted out?**
 
+When we acted out the interaction, we realized that changing the light for every activity could feel a little too planned. On paper, moving from bright white light for studying to warm light for relaxing and then to colorful light for entertainment seemed very smooth. In practice, the transitions need to happen at the right moment or they can feel unnecessary. We also noticed that the user needs a clear reason to reach for the phone and change the lighting.
+
 **Did new ideas about the piece surface once you were on your feet?**
 
+Acting it out made us think more about the transition between activities instead of only focusing on the final light color. For example, the light could gradually dim and become warmer when the user finishes studying instead of changing instantly. We also realized that other people in the room would experience the lighting change even if they are not controlling it, so the interaction affects the whole shared space.
+
 **Are there key moments in the interaction where things could go in a different direction?**
-Iterate your storyboards to capture key non-sequential aspects of the interaction. 
+‘Iterate your storyboards to capture key non-sequential aspects of the interaction.’
+
+One key moment is when the user finishes studying. Instead of immediately switching to a relaxing light, they might keep the bright light on, turn the lights off completely, or choose a different color depending on what they want to do next. Another branching point happens during entertainment time, because the user could choose different colors or brightness levels depending on the mood they want. These choices show that Philips Hue is not a completely sequential interaction—the same controls can lead to many different lighting environments.
 
 ## Part C. Prototype the Light (light first!)
 
@@ -145,6 +155,8 @@ masterwork should you consider layering in a second modality (sound, vibration,
 motion). If in doubt, keep polishing the light. The other modalities are next
 week's business.
 
+We used Tinkerbelle to prototype the Philips Hue light interaction. One device acted as the controller while a smartphone acted as the light. We tested different colors and brightness levels to recreate how Philips Hue allows users to change the atmosphere of a room for different activities.
+
 ## Part D. Wizard the Device
 
 Set up a "wizard" arrangement so one person can secretly drive the light while
@@ -153,6 +165,7 @@ building any real electronics. (Zoom works well for recording; you can pin the
 video feed of whichever scene you want to capture.)
 
 **Include your first attempts at recording the wizarded set-up here.**
+We used a wizard setup where one person secretly controlled the light while the other person interacted with it in the scene. We tested different colors and brightness levels to recreate the Philips Hue experience and see how the lighting changes affected the mood of the space.
 
 ## Part E. (optional) Costume the Device
 
@@ -176,11 +189,17 @@ who doesn't should come away understanding what it's famous for. How might you i
 
 **Include your video here.**
 
+### Philips Hue Interaction Demo
+
+[Watch the Philips Hue demo video](philips_hue_demo.mp4)
+
+*If the video does not preview on GitHub, click "View raw" to play it.*
+
 **Please indicate who you collaborated with on this lab.** Be generous in
 acknowledging their contributions, and credit any other influences (YouTube,
 Github, Twitter, a friend who lent you a lamp) that informed your recreation.
 
----
+I collaborated with Shenye Wang on this lab, we worked together to recreate the Philips Hue interaction, including planning the interaction scenarios, developing the light prototype, and recording the final video demonstration.
 
 # Part 2 — ReMastering the light
 
@@ -194,7 +213,22 @@ guess the masterwork and the goals of the characters, and ask about anything tha
 wasn't clear.
 
 **Who were the other groups you kibitzed with? Add links to their project pages here.**
+
+1. https://github.com/yw2895-ship-it/Interactive-Lab-Hub/blob/Fall2026/Lab%201/README.md
+2. https://github.com/Mmmmmmarius/Interactive-Lab-Hub/blob/Fall2026/Lab%201/Lab%201a.pdf
+3. https://github.com/jianingli189/Interactive-Lab-Hub/blob/Fall2026/Lab%201/README.md
+
 **Summarize the feedback you got from your partners here.**
+### Partner Feedback Summary
+
+**Feedback 1:**  
+The first partner thought our Philips Hue demo clearly showed how the user can change the lighting to support different activities and moods. They specifically mentioned that the bright white light for studying, warm light for relaxing, and colorful light for entertainment made the interaction easy to understand. From the video, they were also able to recognize that our masterwork was Philips Hue and understood that the main goal was to let users quickly adapt the same space for different needs. One suggestion they gave us was to show the phone control more clearly in the video. This would help viewers better understand what action the user takes and how that action causes each change in the lighting.
+
+**Feedback 2:**  
+The second partner liked the overall idea and direction of our Philips Hue project. They thought our approach was creative and modern while still considering how the interaction could be useful in real situations. They especially liked our storyboards and felt that the visualizations clearly communicated the different scenarios, the lighting outcomes, and the direct impact of those changes on the user. Their feedback showed us that the connection between our interaction idea and its practical everyday use was communicated successfully.
+
+**Feedback 3:**  
+The third partner liked how our storyboards showed three different everyday uses of Philips Hue. They thought studying, relaxing, and entertainment were common situations that demonstrated the practical value of changing the lighting for different activities. They also raised an important question about whether our light is supposed to be portable and carried to different places or stay in one location as an intelligent part of the room. They pointed out that this design decision could change how users interact with the device and what functions it should have. In addition, they encouraged us to think about other possible input methods. They asked why we did not use a physical button, which could provide a very direct interaction, and suggested that voice control might be even more convenient in some situations. This feedback encouraged us to think beyond phone control and consider more natural and flexible ways for users to interact with the light.
 
 ## Remix, Update, or Critique the Master
 
@@ -205,6 +239,75 @@ combine them):
 1. **Remix the modality.** Your recreation no longer has to (just) use light. Use
    vibration, sound, motion, heat — whatever best carries the interaction. Feel
    free to fork and modify the Tinkerbelle code. (Add your updates to this lab's folder!)
+
+## Remix the Master
+
+For our remix, we decided to add motion and gestures as a new way to interact with the Philips Hue light. Instead of always using a phone or a physical button, the user can control the light with simple hand gestures.
+
+Our new interaction uses two gestures:
+
+### Gesture Interaction
+
+**Wave your hand → Turn the light ON/OFF**
+
+The user can wave their hand near the light to turn it on or off without reaching for a phone or physical switch.
+
+**Snap your fingers → Change the lighting scene**
+
+Each finger snap switches the light to the next preset color:
+
+- **White Light → Study**
+- **Warm Yellow Light → Relax**
+- **Pink Light → Entertainment**
+
+For example, when the user is studying, they can use bright white light. After studying, they can snap their fingers to change the light to warm yellow for relaxing. Later, during entertainment time, another snap changes the light to pink to create a more fun atmosphere.
+
+We chose this idea because using a phone to control a light is not always the most convenient option. The user's phone might not be nearby, or the user may want a faster and more direct way to change the lighting. Simple gestures make it possible to interact with the physical environment without opening an app.
+
+This remix combines **Remix the Modality** and **Fix its Weaknesses**. We add gesture and motion as new input modalities while also addressing one of the weaknesses we identified in the original Philips Hue design: its dependence on a phone or other controls.
+
+### Storyboard
+
+For our new interaction, we created a storyboard showing how gesture control can work across the same three everyday situations from our original Philips Hue recreation.
+
+The interaction begins with studying, where the user uses white light. When the user finishes studying and wants to relax, they snap their fingers and the light changes to warm yellow. Later, during entertainment time, another snap changes the light to pink. The user can also wave their hand at any time to turn the light on or off.
+
+<p align="center">
+  <img src="storyboards_final.jpg" width="85%">
+</p>
+
+### Prototype and Interaction
+
+Our prototype simulates a gesture-based interaction with the Philips Hue light. We use two different gestures for two different types of control.
+
+The interactions follow these sequences:
+
+**Hand Wave → Light Toggles ON/OFF**
+
+**Finger Snap → Switch to Next Preset Lighting Scene**
+
+The three preset scenes are:
+
+**White (Study) → Warm Yellow (Relax) → Pink (Entertainment) → White (Study)**
+
+<p align="center">
+  <img src="Prototype1.jpg" width="30%">
+  <img src="Prototype2.jpg" width="30%">
+  <img src="Prototype3.jpg" width="30%">
+</p>
+
+This creates a simple cycle, allowing the user to move between different lighting scenes without using a phone.
+
+We used a Wizard-of-Oz setup to simulate the gesture interaction rather than implementing a physical motion or sound sensor. This allowed us to focus on testing how the gestures feel as a way of controlling the light.
+
+### Demo Video
+
+The demo video shows our remixed Philips Hue interaction in action. The user waves their hand to turn the light on or off and snaps their fingers to switch between the three preset lighting scenes: white for studying, warm yellow for relaxing, and pink for entertainment.
+
+[Watch the final prototype video](https://youtu.be/E6l1RT8QcY4)
+
+*If the video does not preview on GitHub, click "View raw" to play it.*
+
 2. **Update it.** Redesign the piece for today's context, or for a setting its
    creators never imagined (the piece with roommates in the room, with children
    present, on a phone, in a car).

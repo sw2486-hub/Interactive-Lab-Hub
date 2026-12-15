@@ -1,5 +1,9 @@
 # Interactive Prototyping: The Clock of Pi
-**NAMES OF COLLABORATORS HERE**
+
+> **Restoration note:** This lab's writeup and supporting materials were recovered from [Bowei Huang’s Lab 2 archive](https://github.com/bh654-dev/Interactive-Lab-Hub/tree/315fe334acfa5180628ad4de28942d976c8ad396/Lab%202). The original collaboration credits and writeup are preserved below.
+
+**Bowei Huang(bh654),
+Shengye Wang**
 
 Does it feel like time is moving strangely during this semester?
 
@@ -77,6 +81,9 @@ The support for password authentication of GitHub was removed on August 13, 2021
 
 Following the steps listed [here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) from GitHub to set up a token. Depends on your preference, you can set up and select the scopes, or permissions, you would like to grant the token. This token will act as your GitHub password later when you use the terminal on your Pi to sync files with your lab-hub repo.
 
+### Part A Completion
+
+I successfully connected to my Raspberry Pi through SSH, created and activated a Python virtual environment, and configured my Git name and Cornell email. I also created a GitHub Personal Access Token for cloning and pushing my Lab Hub repository from the Pi.
 
 ## Part B. 
 ### Try out the Command Line Clock
@@ -158,6 +165,11 @@ You can look in `image.py` for an example of how to display an image on the scre
 
 \*\*\***Include a picture of your own Raspberry Pi displaying the piscreen.service with your unique MAC address. Additionally, please provide another picture showing the successful completion of the screen test.**\*\*\*
 
+<img width="300" alt="MAC address" src="https://github.com/user-attachments/assets/629c7239-b66c-494d-ac65-8771a313da34" />
+<img width="300" alt="test_red" src="https://github.com/user-attachments/assets/5a01879b-5052-42ad-97fc-6358d7de5fc1" />
+
+
+
 
 ## Part D. 
 ### Set up the Display Clock Demo
@@ -183,6 +195,13 @@ Option 3. A nowadays often preferred method is to use Microsoft [VS code to remo
 
 Pro Tip: Using tools like [code-server](https://coder.com/docs/code-server/latest) you can even setup a VS Code coding environment hosted on your raspberry pi and code through a web browser on your tablet or smartphone! 
 
+### My Display Clock
+
+I updated `screen_clock.py` to display the current date and time on the MiniPiTFT. The clock updates every second.
+
+<img width="300" alt="clock_red" src="https://github.com/user-attachments/assets/664399a8-f234-42f8-b606-602b49085fea" />
+
+
 ## Part E. Read Part 2. Sketch and brainstorm further interactions and features you would like for your clock.
 
 One potential source of ideas might be thinking about other clocks and timekeeping devices for inspiration.
@@ -192,11 +211,24 @@ Another might be novel units of time. How do you measure a year? [In daylights? 
 We strongly discourage literal digital or analog clock display: Be creative.
 
 
-** Insert ideas, sketches, [Verplank diagrams](https://ccrma.stanford.edu/courses/250a-fall-2004/IDSketchbok.pdf)), storyboards for your ideas **
+### Cat Clock
+
+For my clock concept, I wanted to represent time through a cat's daily routine instead of using a traditional digital or analog clock. The Cat Clock shows what the cat currently needs throughout the day, such as eating, playing, resting, or sleeping.
+
+The cat has two meal times and three play sessions during the day. Between these activities, the cat can be resting, waiting, or sleeping. Instead of constantly checking the exact time, the user can understand the part of the day by looking at the cat's current activity.
+
+The two buttons on the MiniPiTFT can also be used for interaction. One button can switch between different screens, while the other can respond to the cat's current need, such as feeding the cat or playing with it.
+
+
+<img width="300" alt="WechatIMG327" src="https://github.com/user-attachments/assets/a2525895-87ad-4ce5-8c25-7cd6158500cb" />
+<img width="300" alt="WechatIMG325" src="https://github.com/user-attachments/assets/9a09c01d-4d44-41cc-b9c6-d1a298fdd410" />
 
 
 
 **Put the names of the people you gave feedback to here. (Even better, add links to their repos here!)**
+Tony Wang https://github.com/TonyW755/Interactive-Lab-Hub/blob/Fall2026/Lab%202/README.md<br>
+Yangchen Jin https://github.com/MortalJin/Interactive-Lab-Hub/tree/Fall2026/Lab%202<br>
+Jindi Chai & Yilin Wu https://github.com/yw2895-ship-it/Interactive-Lab-Hub/blob/Fall2026/Lab%202/README.md<br>
 
 # Lab 2 Part 2
 
@@ -207,6 +239,12 @@ We strongly discourage literal digital or analog clock display: Be creative.
 2. Look at and give feedback on the Part E. for at least 3 other people in the class and get 3 people to comment on your Part E!)
 **Put the feedback for your ideas here.**
 
+Three groups gave us feedback on our Virtual Cat Clock idea. They thought using a cat’s daily routine to represent time was creative and easy to understand. They also liked the different cat states and the button interactions because they make the clock feel more engaging. One area for improvement is to make the transitions between different states clearer and provide more obvious visual feedback when the user interacts with the cat.
+
+1. I also have a cat, so I found your project very practical and relatable. Kittens need regular feeding times and enough playtime every day, but I sometimes forget to put out food or get too busy to play with my cat for long enough. This clock could be a really helpful reminder for both feeding and playtime, and it could make it easier for cat owners to maintain a consistent routine for their pets. One suggestion would be to make the reminders customizable. For example, users could set different feeding and playtime schedules, since each cat has different routines and needs. It could also be helpful if the clock used different light colors or patterns for feeding versus playtime, so the reminder is easy to understand at a glance. (Yilin Wu)
+2. I really like the idea of showing time through what the cat is doing instead of just showing numbers. One thing I was a little confused about at first was what each button does. Maybe you could add a small label or icon on the screen so the user knows which button changes the screen and which one interacts with the cat. I think that would make it easier to use without needing an explanation.
+3. I think the different cat activities are cute, especially the feeding and playing parts. It might be nice if the cat reacted a little differently depending on what the user does, instead of always showing the same response. You could also show what the cat is going to do next or when the next activity will happen. That would make it feel more like taking care of a virtual pet and also make the clock more useful.
+
 ## Update your Lab Hub
 
 [Update your Lab Hub](pull_updates/README.md) to get the latest content and requirements for Part 2.
@@ -215,11 +253,27 @@ We strongly discourage literal digital or analog clock display: Be creative.
 
 Start small, pick just one element of your overall idea, just to show you have a handle on the code and components.
 
+For our barebones prototype, we focused on one simple interaction from our Virtual Cat Clock idea: feeding the cat.
+
+The screen first shows a cat with the message **"Time to eat!"**. The user can press the physical B button on the MiniPiTFT to feed the cat. After the button is pressed, the screen displays **"Yummy! Thank you!"** and then changes to **"Let's play!"**.
+
+This prototype helped us test the basic interaction between the MiniPiTFT display, the physical button, and different cat states before building the complete daily routine in our final version.
+
+### Barebones Prototype Code
+
+The code for our barebones prototype is in `cat_clock_1.py`.
+
 \*\*\***Put a copy of your code in your Lab 2 Github repo.**\*\*\*
 
 ## Make a short video of your modified barebones PiClock
 
 \*\*\***Take a video of your barely modified PiClock.**\*\*\*
+
+
+
+https://github.com/user-attachments/assets/75cab025-636c-45fb-9124-7f4c03797d87
+
+
 
 After you edit and work on the scripts for Lab 2, the files should be upload back to your own GitHub repo! You can push to your personal github repo by adding the files here, commiting and pushing.
 
@@ -236,15 +290,170 @@ After that, Git will ask you to login to your GitHub account to push the updates
 Do take advantage of having done the previous iteration to refine and simplify your design.
 
 ** Insert any updates ideas, sketches, [Verplank diagrams](https://ccrma.stanford.edu/courses/250a-fall-2004/IDSketchbok.pdf))!, storyboards for your ideas **
+### Final Design: Virtual Cat Clock
+
+After testing our barebones prototype, we expanded the idea into a complete **Virtual Cat Clock**. Instead of using a traditional clock that only displays numbers, our design represents the passage of time through a virtual cat's daily routine.
+
+The main idea is that the cat changes its activity as time passes. Throughout the day, the cat sleeps, eats, plays, and waits for the user. This makes checking the clock feel more like taking care of a virtual pet rather than simply reading the time.
+
+We kept the interaction simple by using the two physical buttons on the MiniPiTFT:
+
+- **Button A – Switch Screen:** Switches between the main Cat Clock screen and the Cat Daily Routine screen.
+- **Button B – Interact:** Allows the user to respond to the cat, such as feeding the cat or playing with it.
+
+The current time is also displayed at the top of the Cat Clock screen so that the prototype still works as a clock while the cat provides a more playful representation of time.
+
+### Final Interaction Flow
+
+Our final prototype follows a simplified version of the cat's daily routine:
+
+**Sleep → Meal → Play → Waiting → Meal → Play → Waiting → Meal → Sleep**
+
+#### 1. Sleep
+
+The cat begins in the **Sleep** state. Its eyes are closed and "Zzz" appears next to the cat.
+
+The screen displays:
+
+**"Sleeping..."**
+
+In our demo version, the sleep state automatically moves to the next state after a few seconds. This allows us to demonstrate an entire day without waiting for the actual real-world schedule.
+
+#### 2. Meal
+
+After sleeping, the cat enters the **Meal** state.
+
+The screen displays:
+
+**"Time to eat!"**
+
+The user can press **Button B** to feed the cat.
+
+After the user presses the button, the cat responds with:
+
+**"Yummy! Thank you!"**
+
+This provides immediate feedback so the user knows that the interaction was successfully received. The clock then moves to the Play state.
+
+#### 3. Play
+
+After eating, the cat wants to play.
+
+The screen displays:
+
+**"Let's play!"**
+
+The user can press **Button B** again to interact with the cat.
+
+After the button is pressed, the cat responds with:
+
+**"That was fun!"**
+
+The clock then moves to the Waiting state.
+
+#### 4. Waiting
+
+During the **Waiting** state, the cat is waiting while the user is busy with other activities.
+
+The screen displays:
+
+**"Waiting..."**
+
+This represents longer periods of the day when the user may be at school, working, or away from the cat. For the demonstration, this state automatically moves forward after a few seconds.
+
+#### 5. Repeating the Daily Routine
+
+The Meal, Play, and Waiting states appear multiple times to represent different parts of the cat's day.
+
+The complete demo sequence is:
+
+**Sleep → Meal → Play → Waiting → Meal → Play → Waiting → Meal → Sleep**
+
+For example, the different meal states can represent the cat eating in the morning, evening, and before bedtime.
+
+After the final meal, the cat returns to the Sleep state, completing one full daily cycle.
+
+### Daily Routine Screen
+
+We also added a second screen to make the relationship between the cat's activities and time easier to understand.
+
+At any point, the user can press **Button A** to switch from the Cat Clock to the **Cat Daily Routine** screen.
+
+The routine screen shows examples of the cat's schedule:
+
+- **8:00 AM – Meal**
+- **Morning – Play**
+- **Daytime – Sleep / Wait**
+- **5:30 PM – Meal**
+- **11:30 PM – Meal + Sleep**
+
+Pressing **Button A** again returns the user to the main Cat Clock screen.
+
+This second screen connects the abstract cat states with a more recognizable daily schedule while still keeping the main clock interface simple.
+
+### From Barebones Prototype to Final PiClock
+
+Our barebones prototype only tested one small part of the idea:
+
+**Time to eat → Press Button B → Yummy! Thank you! → Let's play!**
+
+This helped us confirm that we could successfully connect the physical button input with changes on the MiniPiTFT display.
+
+For the final version, we expanded this interaction by adding:
+
+- Multiple cat states
+- A complete daily routine
+- Feeding interaction
+- Playing interaction
+- Automatic state transitions
+- Different visual expressions for the cat
+- A second Daily Routine screen
+- Button A for screen switching
+- Button B for interacting with the cat
+- A real-time clock display
+
+This iteration allowed us to move from one simple interaction to a more complete interactive clock experience.
+
+### Demo Mode
+
+For the final prototype, we use an accelerated **demo mode**. Sleep and Waiting states last only a few seconds instead of several hours.
+
+This does not represent the actual length of those activities. It is used so that the complete interaction flow can be demonstrated in a short video without waiting for an entire day.
+
+The Daily Routine screen shows how these states would correspond to different times in a real implementation.
+
 
 
 \*\*\***Put a copy of your code in your Lab 2 Github repo.**\*\*\*
 
+### Final Code
+
+The final version of our Virtual Cat Clock is implemented in:
+
+`cat_clock_2.py`
+
+The earlier barebones version is kept separately in:
+
+`cat_clock_1.py`
+
+Keeping both versions allows us to show how the project developed from a simple interaction into the complete PiClock.
+
 \*\*\***Take a video of your PiClock.**\*\*\*
+
+
+
+https://github.com/user-attachments/assets/7e4f93be-ae23-4eb2-9493-425e4277d66d
+
 
 
 As always, make sure you document contributions and ideas from others (and AI) explicitly in your writeup.
 
 You are permitted (but not required) to work in groups and share a turn in; you are expected to make equal contribution on any group work you do, and N people's group project should look like N times the work of a single person's lab.  Make sure the page for the group turn in is linked to your personal Interactive Lab Hub page. 
+
+### Contributions and Use of AI
+
+We developed the Virtual Cat Clock concept, daily routine, interaction flow, storyboard, and physical interaction design as a group. We tested the prototype on the Raspberry Pi and iterated on the design based on our testing and feedback.
+
+AI was used to help us translate the interaction design into Python code, organize the different cat states, troubleshoot parts of the implementation, and improve the documentation. We made the design decisions, tested the code on the Raspberry Pi, and refined the prototype based on the actual behavior of the device.
 
 

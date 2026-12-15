@@ -1,5 +1,8 @@
 # Ph-UI!!!
 
+> **Restoration note:** This lab's writeup and supporting materials were recovered from [Bowei Huang’s Lab 4 archive](https://github.com/bh654-dev/Interactive-Lab-Hub/tree/315fe334acfa5180628ad4de28942d976c8ad396/Lab%204). The original collaboration credits and writeup are preserved below.
+
+
 <details>
 	<summary><strong>Instructions for Students (Click to Expand)</strong></summary>
   
@@ -285,13 +288,36 @@ As you develop your Feast Automata concept, consider where the sensor and actuat
 
 **\*\*\*Draw 5 sketches that explore different physical arrangements for your sensing and actuation.\*\*\***
 
+Five Design Sketches
+We explored five physical arrangements for the same interaction:
+1. Side Buddy: The character stands beside the cup on a shared base.
+2. Backboard Buddy: The character is attached to a vertical backboard behind the cup.
+3. Raised Platform: A raised base provides space to house the electronics.
+4. Separate Modules: The character and coaster are separate, allowing their positions to be adjusted independently.
+5. Arch Buddy: An arch supports the character and positions the sensor above the cup.
+
+<img width="300" height="300" alt="4891791929424_ pic" src="https://github.com/user-attachments/assets/ce96b3d1-98e1-49a9-be26-27c74d1629d9" />
+
 **\*\*\*What questions do these sketches raise? What do you need to physically prototype to answer them?\*\*\***
 
+The sketches raised questions about sensor placement, arm clearance, and structural stability. Where should the sensor sit to reliably detect the cup? Could a hand placing the cup accidentally trigger the interaction? Would the waving arm hit the cup or backboard? Could the cardboard support the servo without bending or tipping?
+To answer these questions, we need to test sensor readings with and without a cup, try different cup positions, and prototype the arm’s movement and servo mounting.
+
 **\*\*\*Pick one design to prototype and explain why.\*\*\***
+We selected Design 2: Backboard Buddy because the vertical backboard provides a simple surface for mounting the character, sensor, and servo. The coaster gives users a clear place to put their cup, while the character remains visible above it. This arrangement also allows us to adjust component positions easily during testing.
+We plan to use a SparkFun VCNL4040 proximity sensor near the bottom of the backboard, facing the cup. The servo will be mounted behind the character’s shoulder and connected to a separate cardboard arm. The body will remain stationary while the arm waves.
 
 Build a cardboard or other low-fidelity physical prototype of your design.
 
+We built a rough prototype using cardboard for the base, vertical backboard, circular coaster, character, and separate arm. We positioned the sensor near the bottom of the backboard and used a cup to explore the overall layout.
+The video documents the intended interaction through manual simulation. The character is temporarily held in place during the demonstration; automatic sensing and servo movement have not yet been integrated into this prototype.
+For the next iteration, we will secure the character’s body, mount the servo, and test the arm’s range of movement. We will also adjust the sensor position and detection threshold using readings with and without the cup.
+
 **\*\*\*Document your rough prototype with photos and/or video.\*\*\***
+
+https://github.com/user-attachments/assets/be559b14-1737-4aee-b715-68418387b1c3
+
+
 
 ---
 
@@ -305,201 +331,123 @@ Following exploration and reflection from Part 1, complete the "looks like," "wo
 
 #### Build & Integrate: Sensing + Actuation
 
-For Part 2, build the Feast Automata interaction you developed in Part D by connecting sensing/input to physical actuation.
+### System Overview
 
-**Your prototype should:**
-- Use at least one sensing or input device.
-- Use servo-based physical actuation.
-- Connect sensing and actuation into a meaningful interaction around eating, drinking, cooking, serving, or sharing food.
-- Additional inputs, displays, LEDs, buttons, or other outputs are optional extensions.
+Cup Companion turns placing a cup on a coaster into a playful physical interaction. A SparkFun VCNL4040 proximity sensor detects the cup, and the Raspberry Pi controls a servo through the SparkFun Servo pHAT to wave a cardboard character’s arm.
 
-**Document your system with:**
-- Code for your sensing + actuation prototype
-- Photos and/or video of the working prototype in action
-- A simple interaction diagram or sketch showing how sensing and actuation are connected
-- Written reflection: What did you learn about connecting sensing, movement, and physical form? What was fun, surprising, or challenging?
+When the cup is detected, the arm waves three times and returns to rest. The system waits for the cup to be removed before allowing another wave.
 
-**Questions to consider:**
-- How does your chosen sensor or input shape the physical response?
-- How does the physical arrangement of the sensor and actuator change the interaction?
-- What thresholds, timing, or movement patterns make the interaction feel clear or playful?
-- What changes when you adjust the sensor placement or servo motion?
+### Hardware and Physical Integration
 
-Iterate on the sensing, movement, and physical form, and document what you discover.
+The Servo pHAT connects to the Pi’s GPIO header. The servo connects to Channel 0, and the VCNL4040 connects through the pHAT’s Qwiic interface. The Pi and Servo pHAT use separate USB-C power connections.
 
-See encoder_accel_servo_dashboard.py in the Lab 4 folder for an optional example of chaining together three devices.
+We mounted the servo at the character’s shoulder and attached the separate cardboard arm to its horn. The character’s body stays fixed to the vertical backboard. The Pi and control board remain beside the model for access during testing.
 
-**`Lab 4/encoder_accel_servo_dashboard.py`**
+<img width="300" height="300" alt="5381792378625_ pic" src="https://github.com/user-attachments/assets/d4da2264-f69c-4bd1-9aa8-4d7c94a4fdfd" />
 
-#### Example Application: Windmill Coaster
+*Assembly process: connecting the servo to the control board and attaching the cardboard arm to the servo mechanism.*
 
-Now that you have explored both sensing and actuation, here is a simple example that combines the two.
+The distance sensor is secured to the front of the backboard, facing the cup placement area. Its sensing surface remains exposed. The circular cardboard coaster gives the user a clear target for placing the cup.
 
-The **Windmill Coaster** uses a Qwiic distance/proximity sensor to detect when a cup is placed on a coaster. When the cup is detected, a servo motor animates a small windmill by sweeping it back and forth, turning an ordinary action during drinking into a playful physical interaction.
+<img width="300" height="300" alt="5391792378628_ pic" src="https://github.com/user-attachments/assets/71cb7a4d-c419-457d-a002-32e7e91fadd0" />
 
-<p align="center">
-    <img src="windmill_coaster11.gif" alt="Windmill Coaster Demo" width="400"/>
-</p>
+*The VCNL4040 is mounted on the backboard with its sensing surface facing the cup.*
 
+### Interaction Diagram
 
-This example demonstrates a simple interaction pipeline:
-
-**cup placed → distance sensor detects cup → servo actuates windmill**
-
-Connect the Qwiic distance sensor to the Pi and connect the servo to Channel 0 of the Servo pHAT. Make sure the Servo pHAT is powered through its USB-C connection.
-
-Run the example script:
-
-```bash
-python windmill_coaster.py
+```mermaid
+flowchart TD
+    A["User places cup on coaster"] --> B["VCNL4040 reads proximity"]
+    B --> C{"Three readings at least 40?"}
+    C -->|No| B
+    C -->|Yes| D["Pi commands Servo pHAT Channel 0"]
+    D --> E["Servo waves cardboard arm three times"]
+    E --> F["Arm rests; system waits for removal"]
+    F --> G{"Three readings at most 20?"}
+    G -->|No| F
+    G -->|Yes| B
 ```
 
-The script continuously reads the proximity value from the distance sensor. When the value passes a threshold, the servo begins animating the windmill. When the cup is removed, the servo stops and returns to its resting position.
+### Code
 
-You may need to adjust `CUP_THRESHOLD` in [`windmill_coaster.py`](windmill_coaster.py) depending on the size of your cup and the physical placement of the sensor. You can run `qwiic_distance.py` first to compare readings with and without a cup.
+[View cup_companion.py](cup_companion.py)
 
-Use this example as a starting point. Change the sensor, movement, physical form, or dining interaction to create your own Feast Automata variation.
+The program checks proximity approximately every 0.1 seconds while waiting. Three consecutive readings of at least 40 trigger the waving sequence. Three consecutive readings of 20 or below indicate removal and reset the system.
 
-#### Optional Extensions
+The two thresholds provide a buffer against fluctuating readings. A cup-presence state prevents repeated waving while the cup stays on the coaster. Each wave alternates between two servo positions, with a 0.3-second pause at each position.
 
-The following examples are optional resources if you want to add more inputs or outputs to your prototype.
+### Testing and Iteration
 
-##### Using Multiple Qwiic Buttons: Changing I2C Address (Physically & Digitally)
+We first tested the servo independently and then measured proximity values using our cup:
 
-If you want to use more than one Qwiic Button in your project, you must give each button a unique I2C address. There are two ways to do this:
+- **Cup present:** approximately 73–91.
+- **Cup absent:** approximately 5–8.
 
-##### 1. Physically: Soldering Address Jumpers
+Based on these measurements, we selected 40 for detection and 20 for removal. These values were chosen for our tested cup and sensor arrangement, rather than as universal distance measurements.
 
-On the back of the Qwiic Button, you'll find four solder jumpers labeled A0, A1, A2, and A3. By bridging these with solder, you change the I2C address. Only one button on the chain can use the default address (0x6F).
+We then tested the combined sensing and servo program before installing the mechanism in the cardboard model.
 
-**Address Table:**
+During assembly, we explored a smaller waving range by reducing the difference between the resting and raised positions. This made the movement visibly smaller, showing that the servo angle needs to be judged with the actual cardboard arm attached. We used the movement tests to guide the physical assembly and arm clearance.
 
-| A3 | A2 | A1 | A0 | Address (hex) |
-|----|----|----|----|---------------|
-|  0 |  0 |  0 |  0 |    0x6F       |
-|  0 |  0 |  0 |  1 |    0x6E       |
-|  0 |  0 |  1 |  0 |    0x6D       |
-|  0 |  0 |  1 |  1 |    0x6C       |
-|  0 |  1 |  0 |  0 |    0x6B       |
-|  0 |  1 |  0 |  1 |    0x6A       |
-|  0 |  1 |  1 |  0 |    0x69       |
-|  0 |  1 |  1 |  1 |    0x68       |
-|  1 |  0 |  0 |  0 |    0x67       |
-| ...| ...| ...| ... |     ...      |
+The attached video shows the assembled prototype responding to cup placement with physical arm movement.
 
-For example, if you solder A0 closed (leave A1, A2, A3 open), the address becomes 0x6E.
-
-**Soldering Tips:**
-- Use a small amount of solder to bridge the pads for the jumper you want to close.
-- Only one jumper needs to be closed for each address change (see table above).
-- Power cycle the button after changing the jumper.
-
-##### 2. Digitally: Using Software to Change Address
-
-You can also change the address in software (temporarily or permanently) using the example script `qwiic_button_ex6_changeI2CAddress.py` in the Lab 4 folder. This is useful if you want to reassign addresses without soldering.
-
-Run the script and follow the prompts:
-```bash
-python qwiic_button_ex6_changeI2CAddress.py
-```
-Enter the new address (e.g., 5B for 0x5B) when prompted. Power cycle the button after changing the address.
-
-**Note:** The software method is less foolproof and you need to make sure to keep track of which button has which address!
+### Working Prototype Video
 
 
-##### Using Multiple Buttons in Code
-
-After setting unique addresses, you can use multiple buttons in your script. See these example scripts in the Lab 4 folder:
-
-- **`qwiic_1_button.py`**: Basic example for reading a single Qwiic Button (default address 0x6F). Run with:
-	```bash
-	python qwiic_1_button.py
-	```
-
-- **`qwiic_button_led_demo.py`**: Demonstrates using two Qwiic Buttons at different addresses (e.g., 0x6F and 0x6E) and controlling their LEDs. Button 1 toggles its own LED; Button 2 toggles both LEDs. Run with:
-	```bash
-	python qwiic_button_led_demo.py
-	```
-
-Here is a minimal code example for two buttons:
-```python
-import qwiic_button
-
-# Default button (0x6F)
-button1 = qwiic_button.QwiicButton()
-# Button with A0 soldered (0x6E)
-button2 = qwiic_button.QwiicButton(0x6E)
-
-button1.begin()
-button2.begin()
-
-while True:
-		if button1.is_button_pressed():
-				print("Button 1 pressed!")
-		if button2.is_button_pressed():
-				print("Button 2 pressed!")
-```
-
-For more details, see the [Qwiic Button Hookup Guide](https://learn.sparkfun.com/tutorials/qwiic-button-hookup-guide/all#i2c-address).
-
----
-
-##### PCF8574 GPIO Expander: Add More Pins Over I²C
-
-Sometimes your Pi’s header GPIO pins are already full (e.g., with a display or HAT). That’s where an I²C GPIO expander comes in handy.
-
-We use the Adafruit PCF8574 I²C GPIO Expander, which gives you 8 extra digital pins over I²C. It’s a great way to prototype with LEDs, buttons, or other components on the breadboard without worrying about pin conflicts—similar to how Arduino users often expand their pinouts when prototyping physical interactions.
-
-**Why is this useful?**
-- You only need two wires (I²C: SDA + SCL) to unlock 8 extra GPIOs.
-- It integrates smoothly with CircuitPython and Blinka.
-- It allows a clean prototyping workflow when the Pi’s 40-pin header is already occupied by displays, HATs, or sensors.
-- Makes breadboard setups feel more like an Arduino-style prototyping environment where it’s easy to wire up interaction elements.
-
-**Demo Script:** `Lab 4/gpio_expander.py`
-
-<p align="center">
-    <img src="gpio_leds.gif" alt="GPIO Expander LED Demo" width="400"/>
-</p>
-
-We connected 8 LEDs (through 220 Ω resistors) to the expander and ran a little light show. The script cycles through three patterns:
-- Chase (one LED at a time, left to right)
-- Knight Rider (back-and-forth sweep)
-- Disco (random blink chaos)
-
-Every few runs, the script swaps to the next pattern automatically:
-```bash
-python gpio_expander.py
-```
-
-This is a playful way to visualize how the expander works, but the same technique applies if you wanted to prototype buttons, switches, or other interaction elements. It’s a lightweight, flexible addition to your prototyping toolkit.
-
----
+https://github.com/user-attachments/assets/c81212f8-8f0a-43e9-9d39-bd29ef3e89c3
 
 
----
+*The demonstration shows the assembled device, cup placement and removal, and the servo-driven cardboard arm.*
+
+### Reflection
+
+We learned that sensing, movement, and physical form must be developed together. The sensor needs a clear view of the cup, while the coaster helps position the cup within the intended sensing area. Changing the sensor’s position or cup placement can change the readings and may require new thresholds.
+
+The servo also needs a firm mount so its motion moves the arm rather than the motor body. Testing the cardboard arm showed why movement settings cannot be judged only from an unloaded servo: a smaller angular range produced a noticeably smaller gesture.
+
+The most enjoyable part was seeing an ordinary cup placement make the cardboard character respond. The main challenge was translating working electronics into a physical structure with a fixed body, moving arm, and accessible wiring.
+
+One limitation is that the sensor detects nearby objects, not cup identity. A hand passing close to it may also trigger the interaction. Further testing with different cups and hand movements would help refine sensor placement and detection timing.
+
+### Contributions and AI Assistance
+
+We built and assembled the cardboard prototype, connected the hardware, and tested the interaction. ChatGPT helped develop the Python program, explain setup steps, and organize the documentation. The implementation uses the course examples for proximity sensing and Servo pHAT control.
+
 
 ---
 
 ### Part F
 
-### Final Documentation
+### Looks Like
 
-Document all the prototypes and iterations you have designed and worked on! Again, deliverables for this lab are writings, sketches, photos, and videos that show what your prototype:
-* "Looks like": shows how the device should look, feel, sit, weigh, etc.
-* "Works like": shows what the device can do
-* "Acts like": shows how a person would interact with the device
+Cup Companion has a cardboard base, a circular coaster, and a vertical backboard featuring a smiling character. A separate cardboard arm provides the moving element. The proximity sensor is mounted on the front of the backboard, while the Pi and Servo pHAT remain beside the model.
 
----
+The assembly photos in Part E document the arm mechanism and sensor mounting. The demonstration video shows the overall appearance of the assembled prototype.
 
-## Deliverables \& Submission for Lab 4
+### Works Like
 
-The deliverables for this lab are, writings, sketches, photos, and videos that show what your prototype:
-* "Looks like": shows how the device should look, feel, sit, weigh, etc.
-* "Works like": shows what the device can do.
-* "Acts like": shows how a person would interact with the device.
+The VCNL4040 reads proximity values from the cup placement area. The Raspberry Pi uses these readings to trigger a servo-driven wave through the Servo pHAT.
 
-For submission, the readme.md page for this lab should be edited to include the work you have done:
-* Upload any materials that explain what you did, into your lab 4 repository, and link them in your lab 4 readme.md.
-* Link your Lab 4 readme.md in your main Interactive-Lab-Hub readme.md. 
+The arm waves three times and returns to rest. The program waits for the cup to be removed before resetting for another interaction.
+
+[View the sensing and actuation code](cup_companion.py)
+
+### Acts Like
+
+The user places a cup on the circular coaster, and the cardboard character responds by waving. The user can lift the cup and place it back to trigger another response. No separate button or screen interaction is required.
+
+For the Video please see part E -- Working Prototype Video
+
+### Prototype Development
+
+Our design developed through three stages:
+
+1. **Concept sketches:** We explored five arrangements of the character, sensor, actuator, and coaster. We selected the backboard design because it provided a simple mounting surface and kept the character visible.
+2. **Rough physical prototype:** We built the cardboard structure and manually simulated the intended interaction to explore the layout.
+3. **Integrated prototype:** We tested the sensor and servo, selected detection thresholds from measured readings, and attached the moving arm to the servo. We also explored a smaller movement range during assembly.
+
+The final prototype connects sensing, programmed movement, and a physical character to make an everyday drinking-related action playful. The development process showed that working code and electronics must be tested again within the physical structure.
+
+Process photos, the interaction diagram, testing details, and reflection are documented in Part E. The five design sketches and rough prototype are documented in Part D.
+ub readme.md. 
 * Labs are due on Mondays, make sure to submit your Lab 4 readme.md to Canvas.

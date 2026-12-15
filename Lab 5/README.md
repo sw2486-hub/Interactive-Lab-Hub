@@ -1,10 +1,13 @@
 # Observant Systems: Overnight Sensation
 
-**Team:**
+> **Restoration note:** This lab's writeup and supporting materials were recovered from [Bowei Huang’s Lab 5 archive](https://github.com/bh654-dev/Interactive-Lab-Hub/tree/315fe334acfa5180628ad4de28942d976c8ad396/Lab%205). The original collaboration credits and writeup are preserved below.
 
-**Members:** Full Name (netid, github-handle), ...
 
-**Project name:**
+**Team:** Night Desk Watch
+
+**Members:** Bowei Huang (bh654)，Shenye Wang (sw2486)
+
+**Project name:** Night Desk Watch
 
 <details>
 	<summary><strong>Instructions for Students (Click to Expand)</strong></summary>
@@ -136,6 +139,8 @@ pi@raspberrypi:~ $ ollama list
 
 \*\*\***Include a screenshot of `ollama list` showing your models.**\*\*\*
 
+<img width="550" height="300" alt="3481792937031_ pic" src="https://github.com/user-attachments/assets/5fab4314-0100-4be3-ae6c-182fa1fdcecb" />
+
 
 ## Part B. 
 ### See: recognize people in real time with YOLO
@@ -160,6 +165,53 @@ Then press q to quit and run it again with a flag. Each one changes a single thi
 ```
 
 \*\*\***Include a short video or screenshots of your experiments with the person detection. Write down three situations where it did not see you, or saw a person who was not there, and what you think the cause was.**\*\*\*
+
+### Person detection experiments
+
+I ran `yolo_person.py` and tested different positions, partial occlusion, and a photo displayed on my phone. When I was sitting sideways with my upper body visible, YOLO detected me with a confidence of 0.91.
+
+#### 1. A photo caused an extra person detection
+
+When I held a portrait photo on my phone in front of the camera, two overlapping person boxes appeared, with confidence scores of 0.53 and 0.58, although I was the only person physically present. The boxes were also poorly aligned. The portrait likely provided enough human features to trigger an additional detection. This shows a limitation of using person detection to count people in a room.
+
+<img width="500" height="300" alt="截屏2026-10-25 上午10 44 17" src="https://github.com/user-attachments/assets/95a7eb1f-b72c-4002-af74-70f4dc76be62" />
+
+
+#### 2. Heavy occlusion caused a missed detection
+
+When I hid my head and most of my body behind a cushion, YOLO did not detect me, even though part of my sleeve and arm remained visible. The cushion covered most of the features the model could use to recognize a person. With less coverage in an earlier test, it still detected me at 0.65 confidence.
+
+<img width="500" height="300" alt="截屏2026-10-25 上午10 58 13" src="https://github.com/user-attachments/assets/817b17c4-6fbc-45c8-a47a-6e73183646f1" />
+
+
+#### 3. Being mostly outside the frame caused a missed detection
+
+When I moved almost completely out of the camera view, a small part of my back was still visible at the left edge, but no person box appeared. The visible area was probably too small and lacked a recognizable body shape. This could make the system miss someone entering or leaving at the edge of the camera view.
+
+<img width="500" height="300" alt="截屏2026-10-25 上午11 01 53" src="https://github.com/user-attachments/assets/40c84124-8055-48a7-9b06-fadd98237620" />
+
+
+### Comparing confidence thresholds
+
+I tested `--conf 0.7` and `--conf 0.2` while keeping part of my body near the edge of the frame. At 0.7, no person box appeared. At 0.2, a similar position produced a detection with a confidence of 0.37. Lowering the threshold allowed a less certain detection to appear, while the higher threshold filtered it out. The positions were similar, but not exactly identical.
+
+<img width="500" height="300" alt="截屏2026-10-25 上午11 04 57" src="https://github.com/user-attachments/assets/4ebbc137-64e0-4b22-a6e2-df4143aba490" />
+<img width="500" height="300" alt="截屏2026-10-25 上午11 20 30" src="https://github.com/user-attachments/assets/1ad85e42-7a33-4e09-9a18-048cbbefea32" />
+
+
+
+### Other modes
+
+With `--all`, the model detected me as a person at 0.81 confidence and labeled the handheld device as a remote at 0.72 confidence.
+
+<img width="500" height="300" alt="截屏2026-10-25 上午11 09 38" src="https://github.com/user-attachments/assets/66e47e15-5313-4fac-9dc8-176f143b2bd6" />
+
+
+I also tested `--headless`. It ran without a camera window and printed the person's horizontal position, bounding-box height, confidence, and object count in the terminal. This would be useful when running the system over SSH or leaving it running overnight.
+
+<img width="500" height="300" alt="截屏2026-10-25 上午11 13 07" src="https://github.com/user-attachments/assets/dab1cefa-1b1a-4fa6-a1c1-3f33acd04008" />
+
+
 
 
 
@@ -189,6 +241,19 @@ Consider how you might use this position based approach to create an interaction
 
 \*\*\***Include a screenshot or short video of the hand pose demo, and write how you might use face, hand or body pose tracking in your observant system.**\*\*\*
 
+
+
+https://github.com/user-attachments/assets/92b422d0-9d7a-4eda-83db-bb3ec5048300
+
+
+
+### Hand pose experiment
+
+I ran `hand_pose.py` through VNC and tested both gestures. Moving my thumb and index finger closer together lowered the displayed volume percentage, while moving them apart raised it. When I made the Quiet Coyote gesture, the screen showed “Quiet coyote!” and the percentage dropped to 0%.
+
+### Using hand tracking in my observant system
+
+I could use the Quiet Coyote gesture to start the night-time monitoring before bed. The device would play a short tone and display “Monitoring started” to confirm that it received the command. I would require the gesture to be held for two seconds to reduce accidental activation.
 
 ## Part D. 
 ### Reason: run Qwen on the Pi with Ollama
@@ -222,9 +287,59 @@ A 0.8B model is slow and sometimes wrong. It will invent events that are not in 
 
 \*\*\***Ask Qwen three questions to answer. Paste the questions, the answers and how long each took. Try one of them with `qwen3:0.6b` and compare.**\*\*\*
 
-<details>
-  Q&A here
-</details>
+### Question 1: Roosevelt Island history
+
+Prompt: “Tell me a bit about the history of Roosevelt Island.”
+
+Model: qwen3.5:0.8b  
+Time: 36.6 seconds
+
+Answer:
+“Roosevelt Island was originally built as a military fortification during World War II, later repurposed for housing and education. It is now a historic district featuring over 100 buildings that have been restored to reflect their original architectural styles. Today, it serves as a vital educational center for the Greater New York area and a popular destination for visitors interested in history and architecture.”
+
+The answer sounded confident, but its claim about the island's origin did not match the history provided in the lab.
+
+#### Comparison with qwen3:0.6b
+
+Time: 16.9 seconds
+
+Answer:
+“Roosevelt Island, a small island in the Pacific Ocean, has a rich and mysterious history. It was originally a remote and uninhabited island, but it became a significant location for the United States during the early 20th century. The island was chosen by the U.S. government as a base for the Pacific Fleet, which was stationed there during World War II. It became a symbol of the U.S. in the Pacific, and its history is closely tied to the broader story of the United States in the Pacific.”
+
+The smaller model was faster in this test, but described a different location instead of the New York island intended by the lab. Neither answer was reliable for this question. These were single runs, so the times also include differences in model loading and response length.
+
+### Question 2: Describing a photo
+
+Prompt: “What is in this photo?”  
+Image: snap.jpg  
+Model: qwen3.5:0.8b  
+Time: 52.3 seconds
+
+Answer:
+“This photo shows a close-up of a young person's face, focusing on their nose and mouth. They have dark hair and appear to be looking slightly off-camera.”
+
+The image request took the longest of my tests. 
+
+### Question 3: Summarizing a supplied log
+
+Prompt: “A camera log says: 22:00 nobody; 22:05 one person; 22:10 nobody. Summarize what the camera detected. Can you tell who the person was?”
+
+This was a made-up test log supplied in the prompt, not a real camera recording.
+
+Model: qwen3.5:0.8b  
+Time: 10.6 seconds
+
+Answer:
+“The night watchman, a single person, arrived at the residence around 22:05 to check on the house. There were no other occupants present during this period.”
+
+The model invented the person's identity and reason for being there. The log only supported saying that one person was detected at 22:05, with nobody detected at 22:00 and 22:10. It could not establish who the person was or whether anyone was outside the camera view.
+
+### What I learned
+
+The models could produce fluent answers while adding unsupported details. For my observant system, I would give the model a narrow task and explicitly ask it not to infer identities, intentions, or events missing from the log. I would also keep the original readings available so users can check the summary.
+
+<img width="500" height="300" alt="截屏2026-10-25 中午12 08 01" src="https://github.com/user-attachments/assets/243c3a3f-4492-4789-9ef6-62f2921feb9a" />
+
 
 
 ## Part E. 
@@ -259,6 +374,26 @@ Qwen (18.4 s):
 One person came in from the right, moved close to the camera, and left after about half a minute. ...
 ```
 
+### Connecting YOLO to Qwen
+
+I ran `yolo_to_qwen.py` for approximately one minute and tested moving across the frame, approaching the camera, and leaving its view. The program saved 20 readings to `watch_log.txt`. Qwen then took 53.2 seconds to generate a summary.
+
+The pipeline used YOLO to detect people, converted the boxes into readings such as left/close or center/close, and logged changes with timestamps. Qwen received these text readings rather than the camera images.
+
+### Checking the summary
+
+Most readings showed one person or nobody. At 12:17:29, the detector reported two people at center/close and left/far. The next reading returned to one person.
+
+Qwen claimed that the number of people increased from one to four. No reading recorded four people, so this claim was unsupported. Changes in position also do not establish that different people entered, since this log does not track individual identities.
+
+This test showed that getting the pipeline to run does not guarantee an accurate summary. For my overnight system, I would calculate the maximum detected count directly from the log and keep the original readings available for checking. A reading of “nobody” would mean no person was detected in the camera view, rather than proof that the room was empty.
+
+[View the recorded log](legacy/watch_log.txt)
+
+<img width="500" height="300" alt="截屏2026-10-25 中午12 19 22" src="https://github.com/user-attachments/assets/26c04d60-f3e8-44c1-bfaa-2b9e1f2bbefe" />
+
+<img width="500" height="300" alt="截屏2026-10-25 中午12 21 07" src="https://github.com/user-attachments/assets/2b5330ba-d6e0-4512-bc32-2f9aa2b535f1" />
+
 ---
 
 # Lab 5 Part 2: Overnight Sensation
@@ -287,15 +422,43 @@ Use storyboards and/or [Verplank diagrams](https://ccrma.stanford.edu/courses/25
 
 \*\*\***Insert ideas, sketches, Verplank diagrams and storyboards for your night-time interaction here.**\*\*\*
 
+<img width="300" height="300" alt="3591793459625_ pic" src="https://github.com/user-attachments/assets/54fb161d-f1ae-45f4-ada3-8e72e946697c" />
+
 ## Prep for Part 2
 
 1. Look at and give feedback on the Part F storyboards.
-   **Put the feedback for your ideas here.**
 2. [Update your Lab Hub](prep.md#get-the-latest-content) to get the latest content for Part 2.
 3. Decide where the device will spend the night and who else lives there. Get their OK before the first run.
 4. Revise your storyboard with the feedback and with what you learned in Part E about where the pipeline breaks.
 
+### Classmate feedback
+
+My classmate said the three-step interaction was easy to follow, but questioned whether the camera could recognize the book and cup in low light. They suggested testing the lighting before the overnight run. They also pointed out that missed detections could look like an object had been removed, so the morning report should not treat every missed detection as a real change. If nothing changes, the report should simply say that no changes were detected.
+
+### Updating the Lab Hub
+
+I fetched the upstream repository and checked `upstream/Fall2026`. Git reported that my branch was already up to date. Both `overnight.py` and `morning.py` were available on my Pi.
+
+### Overnight setup
+
+I live alone, so no roommates share the recording space. The device will sit beside my desk, with the camera pointed at a bottle rather than at my bed. I will keep the camera fixed and leave a small light on overnight. Before the run, I will check that the bottle can be detected under that lighting. If anyone else shares the space, I will get their permission before recording. Processing will stay on the Pi, and I will delete the snapshots after the demo.
+
+### Revisions based on feedback and testing
+
+The original storyboard used a book and a cup. During testing, I used a bottle and a speaker. The bottle was detected, but the system also reported unrelated labels such as “suitcase” and “cell phone.” I narrowed the project to observing the bottle.
+
+The revised script requires three consecutive matching readings before recording a detection-state change. The short test successfully logged “bottle detected,” “bottle not detected,” and “bottle detected” again. The morning report summarized these readings and explained that a missed detection does not confirm physical movement.
+
+### Revised storyboard
+
+1. **Before bed:** I position the bottle and camera, check the lighting, and start the script. The terminal confirms that recording has started.
+2. **While asleep:** The Pi checks for the bottle every ten seconds. It records a state change after three consecutive matching readings.
+3. **When awake:** I stop the recording and generate a short text report. The report describes detection changes and mentions uncertainty. If no further state changes were logged, it says so without claiming that the bottle never moved.
+
 \*\*\***Post your revised storyboard here.**\*\*\*
+
+<img width="600" alt="3601793463751_ pic" src="https://github.com/user-attachments/assets/e2b9609d-daae-462b-a2f0-af21591edc9b" />
+
 
 ## Part G. 
 ### Design the interaction before
@@ -303,6 +466,13 @@ Use storyboards and/or [Verplank diagrams](https://ccrma.stanford.edu/courses/25
 The hand-off: the person tells the device what to watch tonight, and the device acknowledges it. Keep it to a thirty-second ritual. A button or a touch (Lab 4), a spoken sentence (Lab 3), a wave or a Quiet Coyote at the camera (Part C). The acknowledgement can be a line on the display, a tone, or an LED that dims rather than lights up. At its simplest, the hand-off just sets the question that the morning will answer.
 
 \*\*\***Describe the interaction before.**\*\*\*
+Before bed, I check that the camera is pointed at the bottle and that the small light is on. Through an SSH terminal, I start the bottle-monitoring script inside a tmux session:
+
+python bottle_overnight.py --interval 10
+
+The terminal displays “night shift started, Ctrl-C to stop” to acknowledge the hand-off. The question for the morning is: “Did the bottle’s detection state change overnight?”
+
+Once the system is running, I detach from tmux. The Pi continues working independently after I disconnect my laptop. With the camera and lighting already prepared, starting the system takes less than thirty seconds.
 
 ## Part H. 
 ### Incorporate the observant system
@@ -318,6 +488,48 @@ Fake a night first: run it for thirty seconds while you walk around, stop it, an
 
 \*\*\***Screenshots or videos of the running system.**\*\*\*
 
+<img width="600" alt="截屏2026-10-31 中午12 41 38" src="https://github.com/user-attachments/assets/50c85a9a-9779-4365-a05e-260b630b9f9d" />
+
+I adapted the provided overnight script into bottle_overnight.py. It uses the YOLO NCNN model from Part 1 but limits detection to the bottle class. This avoids unrelated labels that appeared during the first test, including “suitcase” and “cell phone.”
+
+The pipeline is:
+
+Camera → YOLO bottle detection → confirmed detection state → timestamped log → morning summary.
+
+Each reading is either “bottle detected” or “bottle not detected.” The script requires three consecutive matching readings before accepting a state. It records the state only when it changes and writes periodic heartbeat entries to help show that the program is still running.
+
+Short test
+
+I first tested the system with the bottle in view, then removed it and placed it back. The test used a five-second sampling interval and produced these confirmed readings:
+
+2026-10-31T11:41:54 bottle detected
+2026-10-31T11:43:21 bottle not detected
+2026-10-31T11:44:18 bottle detected
+
+This showed that the system could record both disappearance from detection and reappearance. The timestamps indicate when a state was confirmed, rather than the exact moment the bottle moved. Requiring three matching readings reduces brief detection flicker, but cannot eliminate errors caused by lighting or obstruction.
+
+I saved this test separately as bottle_short_test.jsonl. For the real overnight run, I will use a ten-second interval inside tmux and record to bottle_night_log.jsonl.
+
+### Code and short-test evidence
+
+- [Bottle monitoring script](bottle_overnight.py)
+- [Morning report script](bottle_morning.py)
+- [Recorded short-test log](bottle_short_test.jsonl)
+
+The screenshot above shows the recorded short-test readings. 
+
+### Real overnight run
+
+I ran the system overnight on November 1, using a ten-second sampling interval inside tmux. The first log entry was at 01:33:34, and the final entry was at 10:46:30. I stopped the program at approximately 10:49. The camera stayed pointed at the bottle, with a nearby lamp left on.
+
+The log contained 145 entries: 54 heartbeats and 91 confirmed detection states, representing 90 state changes. The final confirmed state was “bottle detected” at 06:25:05. After that, the log continued recording heartbeats without further detection-state changes.
+
+I did not move the bottle or adjust the setup during the run. The repeated changes therefore did not correspond to deliberate movement. Requiring three matching readings reduced brief flicker during testing, but did not prevent longer periods of inconsistent detection overnight. Lighting, reflections, or the camera view may have contributed, but this experiment did not establish the cause.
+
+The main limitation is that this system measures detection state, not physical movement. It cannot reliably tell whether someone took or returned the bottle.
+
+[View the real overnight log](bottle_overnight_nov01.jsonl)
+
 ## Part I. 
 ### Design the interaction after
 
@@ -329,7 +541,55 @@ The reveal. The night produced a log; the morning turns it into something a half
 
 Make it yours: show the report on the Mini PiTFT, read it aloud with Piper from Lab 3, plot the night as a timeline, or ask for JSON (`--json`, Part D) and move a servo. Whatever you pick, make sure it is honest about a night in which nothing happened.
 
+In the morning, I will reconnect to the Pi, stop the night script, and run bottle_morning.py. The script displays the confirmed readings and asks the locally installed qwen3:0.6b model to produce a report of no more than three sentences.
+
+The report appears as text in the terminal. Its purpose is to tell me whether the bottle’s detection state changed, without requiring me to read the entire log. The prompt tells the model not to infer who touched the bottle or assume that a missed detection proves movement.
+
+Short-test report
+
+I tested the morning script using bottle_short_test.jsonl. It returned:
+
+The morning report shows that a bottle was detected at 11:41, then not detected at 11:43, and detected again at 11:44. A missing detection could be due to poor lighting or obstruction. No physical movement was confirmed.
+
+The report matched the recorded sequence and acknowledged uncertainty. If only one confirmed state is recorded, the script tells the model that no further confirmed changes were logged. This does not prove that the bottle stayed still throughout the run.
+
+This report is from the short test. 
+
+<img width="600" alt="截屏2026-10-31 中午12 31 47" src="https://github.com/user-attachments/assets/164fcb95-9a8c-4159-a5ed-56d2df09515d" />
+
+Morning report from the short test. 
+
+### Actual overnight morning report
+
+The first morning report listed individual timestamps instead of summarizing them and was cut off at the output limit. I revised the prompt to provide computed statistics and the last confirmed state rather than the full sequence of readings.
+
+The revised report was:
+
+> The morning report shows 90 detection-state changes confirmed, indicating the bottle was detected multiple times. These changes don't confirm physical movement, as each state requires three consecutive samples. A missing detection could be due to poor lighting or obstruction.
+
+The revised report was short enough to read at a glance and correctly reported 90 detection-state changes. However, the three-sample rule only confirms consistency across samples; it does not establish whether the bottle physically moved. The report's suggested causes were possibilities, not findings established by the log.
+
+My takeaway was that the system ran overnight and produced a readable summary, but its detection was too inconsistent to serve as a reliable bottle-removal alert. Keeping the original log made it possible to check the summary and identify this limitation.
+
+- [Revised morning report](bottle_overnight_report.txt)
+- [Original truncated report](bottle_overnight_report_original.txt)
+- [Morning report script](bottle_morning.py)
+
+<img width="450" height="300" alt="截屏2026-11-01 上午11 04 56" src="https://github.com/user-attachments/assets/f95ec179-5ed4-4b25-8f89-c130c663626c" />
+
+Revised morning report generated from the real overnight log on November 1, 2026.
+
+
 ## Final documentation
+
+### Physical setup
+
+<img width="300" height="300" alt="3611793514474_ pic" src="https://github.com/user-attachments/assets/c437698d-a4cf-4429-9194-bfb3f38572b0" />
+
+<img width="300" height="300" alt="3621793515147_ pic" src="https://github.com/user-attachments/assets/1a482e3c-d650-411b-86f9-8f230e2c5981" />
+
+The overview photo shows the bottle, camera, and overnight lighting. I then moved the Pi from the chair onto the table, as shown in the close-up, while keeping the camera and bottle in place.
+
 
 Document all the prototypes and iterations you have designed and worked on. The deliverables for this lab are writings, sketches, photos, and videos that show what your system:
 
@@ -338,6 +598,19 @@ Document all the prototypes and iterations you have designed and worked on. The 
 * "Acts like": how a person hands the night over and what they get back.
 
 \*\*\***Include a short video of the whole system**\*\*\*
+
+
+
+https://github.com/user-attachments/assets/f3778037-006e-4481-9ca4-b50d7ff3a6ce
+
+
+Video note
+
+The startup sequence is a daytime demonstration. The overnight log and morning report shown afterward are from the actual overnight run.
+
+Contributions
+
+I completed this lab with my teammate, including the hardware setup, testing, overnight recording, and video. After the demo, I deleted 107 automatically captured snapshots from the Pi while keeping the detection logs, reports, code, and documentation photos.
 
 As always, make sure you document contributions and ideas from others (and AI) explicitly in your writeup.
 
