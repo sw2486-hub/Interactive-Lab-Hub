@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="260mm" height="320mm" viewBox="0 0 260 320">
+  <!--
+    ChromaKeys FRONT TREE ONLY — no back panel, spacers, servo slots, or coupons.
+    Material target: 3 mm plywood/MDF.
+    Overall height: 300 mm including mounting tabs.
+    Four button openings: 15 x 12 mm.
+    Each pair of 3.3 mm screw holes is positioned at the two top corners
+    of its rectangular opening. The hole centers align with the top edge.
+    Horizontal edge clearance from opening to screw hole: 2 mm.
+    All visible lines are laser-cut paths.
+  -->
+
+  <g fill="none" stroke="#ff0000" stroke-width="0.1">
+    <!-- Front tree silhouette -->
+    <path id="tree-front" d="M130 10
+      L95 65 L112 65
+      L75 115 L98 115
+      L55 170 L82 170
+      L20 270 L105 270
+      L105 280 L115 280 L115 310 L135 310 L135 280 L145 280 L145 270
+      L240 270 L188 170 L215 170 L172 115 L195 115 L148 65 L165 65 Z"/>
+
+    <!-- Button 1: 15 x 12 mm opening; holes at top-left and top-right -->
+    <rect x="122.5" y="80" width="15" height="12" rx="1"/>
+    <circle cx="118.85" cy="80" r="1.65"/>
+    <circle cx="141.15" cy="80" r="1.65"/>
+
+    <!-- Button 2 -->
+    <rect x="97.5" y="138" width="15" height="12" rx="1"/>
+    <circle cx="93.85" cy="138" r="1.65"/>
+    <circle cx="116.15" cy="138" r="1.65"/>
+
+    <!-- Button 3 -->
+    <rect x="161" y="159" width="15" height="12" rx="1"/>
+    <circle cx="157.35" cy="159" r="1.65"/>
+    <circle cx="179.65" cy="159" r="1.65"/>
+
+    <!-- Button 4, retained in its raised position -->
+    <rect x="122.5" y="206" width="15" height="12" rx="1"/>
+    <circle cx="118.85" cy="206" r="1.65"/>
+    <circle cx="141.15" cy="206" r="1.65"/>
+
+    <!-- OLED display opening at the bottom of the tree: 31 x 14 mm -->
+    <rect x="114.5" y="240" width="31" height="14" rx="1"/>
+  </g>
+</svg>

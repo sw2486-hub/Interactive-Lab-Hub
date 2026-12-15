@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600mm" height="390mm" viewBox="0 0 600 390">
+  <!--
+    ChromaKeys double-layer tree with 15 x 12 mm button openings, designed for 3 mm plywood/MDF.
+    Overall height: 300 mm including 30 mm mounting tabs.
+    Visible tree: 270 mm. Four button openings: 15 x 12 mm.
+    Each SparkFun Qwiic Button uses its two upper mounting holes.
+    Button screw holes are placed at the left and right sides of each opening.
+    Hole diameter: 3.3 mm. Edge clearance from opening: 2 mm.
+    SparkFun Qwiic OLED LCD-24606 opening: 35 x 14 mm.
+    Official OLED PCB mounting-hole spacing: 39.37 mm.
+    OLED mounting-hole diameter: 3.048 mm.
+    Clear gap between front and back panels: 10 mm.
+    Red = cut. Blue = reference/engraving; remove if not wanted.
+  -->
+  <g fill="none" stroke="#ff0000" stroke-width="0.1">
+    <!-- FRONT: width 220 mm, total height 300 mm -->
+    <path id="tree-front" d="M130 10
+      L95 65 L112 65
+      L75 115 L98 115
+      L55 170 L82 170
+      L20 270 L105 270
+      L105 280 L115 280 L115 310 L135 310 L135 280 L145 280 L145 270
+      L240 270 L188 170 L215 170 L172 115 L195 115 L148 65 L165 65 Z"/>
+
+    <!-- Four rectangular Qwiic Button openings, exactly 15 x 12 mm -->
+    <rect x="122.5" y="80" width="15" height="12" rx="1"/>
+    <rect x="97.5" y="138" width="15" height="12" rx="1"/>
+    <rect x="161" y="159" width="15" height="12" rx="1"/>
+    <!-- Bottom button moved upward 10 mm to increase clearance above OLED -->
+    <rect x="122.5" y="206" width="15" height="12" rx="1"/>
+
+    <!-- Qwiic Button mounting holes -->
+    <!-- 3.3 mm screw holes on both sides; edges are 2 mm from each opening -->
+    <circle cx="118.85" cy="86" r="1.65"/>
+    <circle cx="141.15" cy="86" r="1.65"/>
+    <circle cx="93.85" cy="144" r="1.65"/>
+    <circle cx="116.15" cy="144" r="1.65"/>
+    <circle cx="157.35" cy="165" r="1.65"/>
+    <circle cx="179.65" cy="165" r="1.65"/>
+    <circle cx="118.85" cy="212" r="1.65"/>
+    <circle cx="141.15" cy="212" r="1.65"/>
+
+    <!-- OLED below the four buttons: user-specified 35 x 14 mm display opening -->
+    <rect x="112.5" y="240" width="35" height="14" rx="1"/>
+    <!-- SparkFun LCD-24606 official mounting-hole centers: 39.37 mm apart -->
+    <!-- Both OLED mounting holes are placed fully above the display window -->
+    <circle cx="110.315" cy="236.5" r="1.524"/>
+    <circle cx="149.685" cy="236.5" r="1.524"/>
+
+    <!-- BACK: matching silhouette; no front-component openings -->
+    <path id="tree-back" d="M410 10
+      L375 65 L392 65
+      L355 115 L378 115
+      L335 170 L362 170
+      L300 270 L385 270
+      L385 280 L395 280 L395 310 L415 310 L415 280 L425 280 L425 270
+      L520 270 L468 170 L495 170 L452 115 L475 115 L428 65 L445 65 Z"/>
+
+    <!-- Adjustable mounting slots for one 9 g servo on back panel -->
+    <rect x="386" y="50" width="4" height="30" rx="2"/>
+    <rect x="430" y="50" width="4" height="30" rx="2"/>
+    <rect x="390" y="88" width="40" height="4" rx="2"/>
+    <rect x="401" y="245" width="18" height="10" rx="2"/>
+
+    <!-- Eight 10 mm deep spacers; install perpendicular between panels -->
+    <rect x="20" y="335" width="10" height="20" rx="1"/>
+    <rect x="40" y="335" width="10" height="20" rx="1"/>
+    <rect x="60" y="335" width="10" height="20" rx="1"/>
+    <rect x="80" y="335" width="10" height="20" rx="1"/>
+    <rect x="100" y="335" width="10" height="20" rx="1"/>
+    <rect x="120" y="335" width="10" height="20" rx="1"/>
+    <rect x="140" y="335" width="10" height="20" rx="1"/>
+    <rect x="160" y="335" width="10" height="20" rx="1"/>
+
+    <!-- OLED fit-test coupon: cut before the full tree -->
+    <rect x="350" y="325" width="190" height="55" rx="2"/>
+    <rect x="427.5" y="340" width="35" height="14" rx="1"/>
+    <circle cx="425.315" cy="336.5" r="1.524"/>
+    <circle cx="464.685" cy="336.5" r="1.524"/>
+  </g>
+
+  <g fill="#0066cc" font-family="Arial, sans-serif" font-size="7">
+    <text x="20" y="7">FRONT — Qwiic Buttons + OLED 35 x 14 mm</text>
+    <text x="300" y="7">BACK — servo mounting</text>
+    <text x="20" y="329">10 x 20 mm SPACERS — install edge-on for a 10 mm clear gap</text>
+    <text x="350" y="320">OLED FIT TEST — 35 x 14 opening / 39.37 mm hole spacing</text>
+    <text x="409" y="368">SparkFun LCD-24606</text>
+  </g>
+</svg>

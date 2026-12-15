@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="70mm" viewBox="0 0 70 70">
+  <!-- 65 mm wide five-point star; cut only; no mounting holes. -->
+  <polygon
+    points="35,2.5 42.64,24.02 65.5,24.64 47.37,38.57 53.84,60.5 35,47.55 16.16,60.5 22.63,38.57 4.5,24.64 27.36,24.02"
+    fill="none"
+    stroke="#ff0000"
+    stroke-width="0.1"/>
+</svg>
